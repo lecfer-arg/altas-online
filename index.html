@@ -3,254 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alta de pasajeros - Cancún 2028 | Lecfer EVT S.A.</title>
-<meta name="description" content="Formulario de alta de pasajeros de Lecfer EVT S.A. para el viaje a Cancún 2028.">
+<title>Altas online | Lecfer EVT S.A.</title>
+<meta name="description" content="Alta de pasajeros de Lecfer EVT S.A. Elija el año y el destino del viaje.">
 <style>
-:root{--fondo:#eef5ee;--hoja:#fff;--tinta:#17251b;--suave:#53635a;--linea:#b9c8bd;--verde:#1f7a3a;--verde2:#175f2c;--claro:#e2f0e4;--error:#b3261e}
+:root{--fondo:#eef5ee;--tinta:#17251b;--suave:#53635a;--verde:#1f7a3a;--verde2:#175f2c}
 *{box-sizing:border-box}
 body{margin:0;background:var(--fondo);color:var(--tinta);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:660px;margin:0 auto;padding:28px 16px 64px}
-header p{margin:0;font-weight:600;color:var(--verde2)}
-h1{font-size:clamp(1.7rem,6vw,2.3rem);line-height:1.15;margin:.15em 0 .7em;text-wrap:balance}
-h2{font-size:1.4rem;line-height:1.25;margin:0 0 .5em}
-h2:focus{outline:none}
-h3{font-size:1.05rem;margin:1.5em 0 .3em}
-a{color:var(--verde2)}
-.avance{margin:0 0 14px;color:var(--suave);font-size:.95rem}
-.barra{height:6px;border-radius:3px;background:#cfe0d2;margin-top:6px;overflow:hidden}
-.barra i{display:block;height:100%;background:var(--verde);transition:width .25s}
-.hoja{background:var(--hoja);border-radius:12px;padding:26px 24px}
-.ayuda{color:var(--suave);margin:0 0 1.2em}
-ul{padding-left:1.2em;margin:.3em 0}
-.docs{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
-.docs a{flex:1 1 220px;padding:13px 16px;border:1px solid var(--verde);border-radius:8px;font-weight:600;text-decoration:none}
-.docs a:hover{background:var(--claro)}
-.campo{margin:0 0 20px;border:0;padding:0;min-width:0}
-label,legend{display:block;font-weight:600;margin-bottom:5px;padding:0}
-small{display:block;color:var(--suave);font-size:.9rem;font-weight:400;margin:-2px 0 6px}
-input,select{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #84968a;border-radius:8px;padding:11px 12px;min-height:48px}
-:is(input,select,button,a):focus-visible{outline:3px solid #7dbb8d;outline-offset:1px}
-.fecha{display:grid;grid-template-columns:1fr 1.7fr 1.2fr;gap:10px}
-.opcion{display:flex;gap:11px;align-items:center;font-weight:400;border:1px solid var(--linea);border-radius:8px;padding:11px 13px;margin-bottom:8px;cursor:pointer}
-.opcion:has(:checked){border-color:var(--verde);background:var(--claro)}
-.opcion input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--verde);flex:none}
-.mal input:not([type=radio]),.mal select{border-color:var(--error)}
-.mal .opcion{border-color:var(--error)}
-.error{color:var(--error);font-size:.93rem;margin:5px 0 0}
-.error:empty{display:none}
-.botones{display:flex;gap:10px;justify-content:space-between;margin-top:26px}
-button{font:inherit;font-weight:600;border-radius:8px;padding:12px 24px;min-height:48px;cursor:pointer;border:1px solid var(--verde);background:#fff;color:var(--verde2)}
-button.fuerte{background:var(--verde);color:#fff;margin-left:auto}
-button.fuerte:hover{background:var(--verde2)}
-button:disabled{opacity:.6;cursor:wait}
-.precio{font-size:1.25rem;font-weight:700;margin:0}
-.trampa{position:absolute;left:-9999px}
-[hidden]{display:none!important}
-@media(max-width:420px){.hoja{padding:22px 16px}button{padding:12px 16px}}
-@media(prefers-reduced-motion:reduce){.barra i{transition:none}}
+.marca{margin:0;font-weight:600;color:var(--verde2)}
+h1{font-size:clamp(1.7rem,6vw,2.3rem);line-height:1.15;margin:.15em 0 .4em}
+h2{font-size:1.4rem;margin:1.5em 0 .5em}
+.grilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.viaje{border-radius:10px;padding:16px 18px;min-height:78px;display:flex;flex-direction:column;justify-content:center}
+.viaje b{font-size:1.15rem}
+.viaje span{font-size:.95rem}
+a.viaje{background:var(--verde);color:#fff;text-decoration:none}
+a.viaje:hover{background:var(--verde2)}
+a:focus-visible{outline:3px solid #7dbb8d;outline-offset:2px}
+div.viaje{border:1px dashed #9db0a2;color:var(--suave)}
+footer{margin-top:36px;color:var(--suave)}
+footer a{color:var(--verde2)}
 </style>
 </head>
 <body>
 <main>
-<header><p>Lecfer EVT S.A.</p><h1>Alta de pasajeros: Cancún 2028</h1></header>
-<div class="avance" id="avance"><span id="paso"></span><div class="barra"><i id="barra"></i></div></div>
-
-<form id="form" novalidate>
-<section class="hoja">
-  <h2 tabindex="-1">Antes de empezar</h2>
-  <p>Bienvenidos al formulario de Alta de Pasajeros de Lecfer EVT S.A. Estos son los pasos a seguir.</p>
-  <h3>Paso 1: leer y completar este formulario</h3>
-  <ul><li>Programa de viaje (detalle del servicio contratado)</li><li>Contrato individual</li><li>Datos del pasajero y del padre, madre o tutor</li><li>Precio del viaje y medios de pago</li></ul>
-  <h3>Paso 2: recibir el Número de Cliente</h3>
-  <p>Luego de completar este formulario, le enviaremos por WhatsApp o mail el <b>Número de Cliente</b>. Con este número podrá realizar el pago de la seña y desde ese momento el cliente estará dado de alta al 100%. Además, le será útil para todos los trámites y consultas que desee realizar.</p>
-  <p>Nuestro número de WhatsApp oficial es el <a href="https://wa.me/5493813601481" target="_blank" rel="noopener">3813601481</a>.</p>
-  <p>Recuerde que completar este formulario <b>no</b> significa estar activo como cliente. Para formar parte de un viaje debe activar el cliente con el pago de la <b>seña</b> y mantener la cuenta al día.</p>
-  <div class="docs">
-    <a href="https://drive.google.com/file/d/1vO0gTLayKrdkIJs6tKFVJeH6rWf6iSDk/view" target="_blank" rel="noopener">Ver programa Cancún</a>
-    <a href="https://drive.google.com/file/d/1li1RFsFWn5gs1jyYdecajMAG1rBXFFLz/view" target="_blank" rel="noopener">Ver contrato individual</a>
-  </div>
-  <div data-campo="correo" data-tipo="correo" data-label="Correo electrónico" data-auto="email"></div>
-  <div data-campo="situacion" data-tipo="opciones" data-label="¿Cuál es la situación del pasajero que desea dar de alta?" data-opciones="Es un nuevo pasajero|El pasajero ya viajó con Lecfer anteriormente|El pasajero necesita Reactivar la cuenta"></div>
-</section>
-
-<section class="hoja" hidden>
-  <h2 tabindex="-1">Datos del pasajero</h2>
-  <p class="ayuda">Estos datos serán usados en los servicios de transporte, hotelería, divertimentos, seguros, etc. Controle por favor que sean correctos para evitar cualquier problema antes y durante el viaje.</p>
-  <div data-campo="pasajeroApellido" data-label="Apellido"></div>
-  <div data-campo="pasajeroNombre" data-label="Nombre"></div>
-  <div data-campo="pasajeroDni" data-tipo="dni" data-label="DNI"></div>
-  <div data-campo="pasajeroNacimiento" data-tipo="fecha" data-label="Fecha de nacimiento"></div>
-  <div data-campo="colegio" data-label="Nombre del colegio, escuela o instituto"></div>
-  <div data-campo="turno" data-tipo="opcional" data-label="Turno, división, etc. (opcional)"></div>
-  <div data-campo="pasajeroLocalidad" data-label="Localidad"></div>
-  <div data-campo="pasajeroProvincia" data-tipo="provincia" data-label="Provincia"></div>
-</section>
-
-<section class="hoja" hidden>
-  <h2 tabindex="-1">Datos del tutor</h2>
-  <p class="ayuda">El tutor es la persona legalmente responsable del pasajero. Será la encargada de realizar cualquier trámite en su nombre y con quien estaremos en contacto antes y durante el viaje en caso de que sea necesario. En cualquier momento le solicitaremos los papeles que avalen su vínculo como madre, padre o responsable legal.</p>
-  <div data-campo="vinculo" data-tipo="opciones" data-label="¿Cuál es su vínculo con el pasajero?" data-opciones="Soy la Madre|Soy el Padre|Otro"></div>
-  <div data-campo="tutorApellido" data-label="Apellido" data-auto="family-name"></div>
-  <div data-campo="tutorNombre" data-label="Nombre" data-auto="given-name"></div>
-  <div data-campo="tutorDni" data-tipo="dni" data-label="DNI"></div>
-  <div data-campo="tutorTelefono" data-tipo="telefono" data-label="Teléfono celular" data-ayuda="Con código de área. Por ejemplo: 3815551234" data-auto="tel"></div>
-  <div data-campo="tutorDomicilio" data-label="Domicilio" data-ayuda="Calle y número, más piso y departamento si corresponde" data-auto="street-address"></div>
-  <div data-campo="tutorLocalidad" data-label="Localidad" data-auto="address-level2"></div>
-  <div data-campo="tutorProvincia" data-tipo="provincia" data-label="Provincia"></div>
-  <div data-campo="tutorCorreo" data-tipo="correo" data-label="Correo electrónico del tutor" data-auto="email"></div>
-</section>
-
-<section class="hoja" hidden>
-  <h2 tabindex="-1">Precio del viaje y medios de pago</h2>
-  <p class="precio">Cancún 2028: USD 3.300</p>
-  <p class="ayuda">USD 2.600 + USD 700 de impuestos</p>
-  <ul><li><b>Seña:</b> USD 50</li><li><b>Pago mínimo mensual:</b> USD 50</li></ul>
-  <p>Los viajes al exterior se deben abonar únicamente en dólares.</p>
-  <h3>Estructura de pago y beneficios</h3>
-  <ul><li>Para mantener activa la cuenta del pasajero, debe realizar pagos mensuales y consecutivos. Al menos debe abonar el pago mínimo mensual requerido.</li><li>Descuento del 5% abonando en efectivo en nuestra oficina el 100% del viaje (este beneficio no se aplica en pagos parciales).</li><li>El viaje debe estar cancelado 30 días antes de la fecha de partida.</li></ul>
-  <h3>Medios de pago</h3>
-  <ul><li>En nuestra oficina, con dólar billete</li><li>Depósito bancario en dólares: <a href="https://forms.gle/oLzFQ2NYFPdTaZCy5" target="_blank" rel="noopener">más info</a></li><li>Transferencia bancaria en dólares: <a href="https://forms.gle/oLzFQ2NYFPdTaZCy5" target="_blank" rel="noopener">más info</a></li><li>BTC / USDT / USDC: <a href="https://wa.me/5493813601481" target="_blank" rel="noopener">más info</a></li></ul>
-  <div class="trampa" aria-hidden="true"><label>No completar<input id="web" tabindex="-1" autocomplete="off"></label></div>
-</section>
-
-<p class="error" id="errorEnvio" role="alert"></p>
-<div class="botones"><button type="button" id="atras">Atrás</button><button class="fuerte" id="seguir">Siguiente</button></div>
-</form>
-
-<section class="hoja" id="gracias" hidden>
-  <h2 tabindex="-1">¡Gracias por completar el formulario!</h2>
-  <p>Recibimos los datos de <b id="quien"></b>. Le enviaremos el Número de Cliente por WhatsApp o mail para que pueda pagar la seña.</p>
-  <p>Le recomendamos sumarse a nuestro canal oficial de WhatsApp, con información actualizada sobre viajes y beneficios exclusivos.</p>
-  <div class="docs"><a href="https://whatsapp.com/channel/0029Vb7ZS11D8SDqGqSU3901" target="_blank" rel="noopener">Sumarme al canal de WhatsApp</a></div>
-  <button type="button" id="otro">Cargar otro pasajero</button>
-</section>
+<p class="marca">Lecfer EVT S.A.</p>
+<h1>Alta de pasajeros</h1>
+<p>Elija el año y el destino del viaje para completar el formulario.</p>
+<div id="viajes"></div>
+<footer>¿Tiene dudas? Escríbanos por WhatsApp al <a href="https://wa.me/5493813601481" target="_blank" rel="noopener">3813601481</a>.</footer>
 </main>
-
 <script>
-// ====== LO ÚNICO QUE HAY QUE CAMBIAR ======
-// Pegar entre las comillas la URL del script de la planilla (termina en /exec).
-const URL_PLANILLA = "https://script.google.com/macros/s/AKfycbzqyZlqd_Ydv94Jos-a86OLECx-UzgMZgzKhZDT_wxybvti7bF0sbzm5k-oONrmf2s3wQ/exec";
-// ==========================================
-
-const PROVINCIAS = ["Buenos Aires","Ciudad Autónoma de Buenos Aires","Catamarca","Chaco","Chubut","Córdoba","Corrientes","Entre Ríos","Formosa","Jujuy","La Pampa","La Rioja","Mendoza","Misiones","Neuquén","Río Negro","Salta","San Juan","San Luis","Santa Cruz","Santa Fe","Santiago del Estero","Tierra del Fuego","Tucumán"];
-const MESES = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
-const $ = id => document.getElementById(id);
-const secciones = [...document.querySelectorAll("form section")];
-let actual = 0, idEnvio = null;
-const nuevoId = () => Date.now() + "-" + Math.random().toString(36).slice(2);
-
-// Arma cada campo a partir de su renglón data-campo
-document.querySelectorAll("[data-campo]").forEach(d => {
-  const {campo:c, tipo="texto", label, ayuda, auto="off", opciones} = d.dataset;
-  const err = `<p class="error" id="e-${c}"></p>`, desc = `aria-describedby="e-${c}"`;
-  const lista = (l) => l.map(p => `<option>${p}</option>`).join("");
-  if (tipo === "opciones") {
-    d.innerHTML = `<fieldset class="campo"><legend>${label}</legend>` + opciones.split("|").map(o =>
-      `<label class="opcion"><input type="radio" name="${c}" value="${o}" ${desc}>${o}</label>`).join("") +
-      (opciones.endsWith("Otro") ? `<input id="${c}Otro" aria-label="Indique el vínculo" placeholder="Indique el vínculo" maxlength="100" hidden>` : "") + err + `</fieldset>`;
-  } else if (tipo === "fecha") {
-    d.innerHTML = `<fieldset class="campo"><legend>${label}</legend><div class="fecha">
-      <input id="${c}D" aria-label="Día" placeholder="Día" inputmode="numeric" maxlength="2" ${desc}>
-      <select id="${c}M" aria-label="Mes" ${desc}><option value="">Mes</option>${MESES.map((m,i)=>`<option value="${i+1}">${m}</option>`).join("")}</select>
-      <input id="${c}A" aria-label="Año" placeholder="Año" inputmode="numeric" maxlength="4" ${desc}></div>${err}</fieldset>`;
-  } else {
-    const control = tipo === "provincia"
-      ? `<select id="${c}" ${desc}><option value="">Elegir provincia</option>${lista(PROVINCIAS)}</select>`
-      : `<input id="${c}" autocomplete="${auto}" maxlength="200" ${desc} ${{correo:'type="email" inputmode="email"',dni:'inputmode="numeric"',telefono:'type="tel"'}[tipo]||""}>`;
-    d.innerHTML = `<div class="campo"><label for="${c}">${label}</label>${ayuda?`<small>${ayuda}</small>`:""}${control}${err}</div>`;
-  }
-  d.addEventListener("input", () => marcar(d, ""));
-});
-document.querySelectorAll("[name=vinculo]").forEach(r => r.addEventListener("change", () => {
-  $("vinculoOtro").hidden = r.value !== "Otro"; if (r.value === "Otro") $("vinculoOtro").focus();
-}));
-
-function marcar(d, msg) {
-  $("e-" + d.dataset.campo).textContent = msg;
-  d.classList.toggle("mal", !!msg);
-  d.querySelectorAll("input,select").forEach(i => i.setAttribute("aria-invalid", !!msg));
-}
-
-// Devuelve [valor limpio, mensaje de error]
-function leer(d) {
-  const {campo:c, tipo="texto"} = d.dataset;
-  if (tipo === "opciones") {
-    let v = d.querySelector("input:checked")?.value || "";
-    if (!v) return ["", "Elija una opción."];
-    if (v === "Otro") { v = $(c+"Otro").value.trim(); if (!v) return ["", "Indique cuál es el vínculo."]; }
-    return [v, ""];
-  }
-  if (tipo === "fecha") {
-    const [dia, mes, a] = ["D","M","A"].map(s => Number($(c+s).value));
-    const f = new Date(a, mes-1, dia);
-    if (!dia || !mes || !a) return ["", "Complete día, mes y año."];
-    if (a < 1920 || f > new Date() || f.getDate() !== dia || f.getMonth() !== mes-1) return ["", "Esa fecha no existe o no es válida. El año va con 4 números."];
-    return [`${a}-${String(mes).padStart(2,"0")}-${String(dia).padStart(2,"0")}`, ""];
-  }
-  let v = $(c).value.trim();
-  if (tipo === "opcional") return [v, ""];
-  if (!v) return ["", tipo === "provincia" ? "Elija una provincia." : "Este dato es obligatorio."];
-  if (tipo === "dni") { v = v.replace(/[.\s-]/g, ""); if (!/^\d{6,10}$/.test(v)) return [v, "Revise el DNI: debe tener solo números."]; }
-  if (tipo === "telefono") { v = v.replace(/[^\d]/g, "").replace(/^0+/, ""); if (!/^\d{10,15}$/.test(v)) return [v, "Revise el teléfono: código de área y número, 10 números en total."]; }
-  if (tipo === "correo" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return [v, "Revise el correo. Por ejemplo: nombre@gmail.com"];
-  return [v, ""];
-}
-
-function validar(sec) {
-  let primero = null;
-  sec.querySelectorAll("[data-campo]").forEach(d => {
-    const [, msg] = leer(d); marcar(d, msg);
-    if (msg && !primero) primero = d;
-  });
-  if (primero) { const i = primero.querySelector("input:not([hidden]),select"); i.focus({preventScroll:true}); primero.scrollIntoView({block:"center"}); }
-  return !primero;
-}
-
-function mostrar(n, foco = true) {
-  actual = n;
-  secciones.forEach((s, i) => s.hidden = i !== n);
-  $("paso").textContent = `Parte ${n+1} de ${secciones.length}`;
-  $("barra").style.width = (n+1) / secciones.length * 100 + "%";
-  $("atras").hidden = n === 0;
-  $("seguir").textContent = n === secciones.length-1 ? "Enviar formulario" : "Siguiente";
-  $("errorEnvio").textContent = "";
-  if (foco) { scrollTo(0, 0); secciones[n].querySelector("h2").focus({preventScroll:true}); }
-}
-
-$("atras").onclick = () => mostrar(actual - 1);
-$("form").onsubmit = async e => {
-  e.preventDefault();
-  if ($("seguir").disabled || !validar(secciones[actual])) return;
-  if (actual === 0 && !$("tutorCorreo").value) $("tutorCorreo").value = $("correo").value.trim();
-  if (actual < secciones.length-1) return mostrar(actual + 1);
-
-  const datos = {id: idEnvio ||= nuevoId(), web: $("web").value};
-  document.querySelectorAll("[data-campo]").forEach(d => datos[d.dataset.campo] = leer(d)[0]);
-  $("seguir").disabled = $("atras").disabled = true; $("seguir").textContent = "Enviando…"; $("errorEnvio").textContent = "";
-  try {
-    // text/plain evita un control previo del navegador que Apps Script no responde
-    const r = await fetch(URL_PLANILLA, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(datos)});
-    const j = await r.json();
-    if (!j.ok) throw new Error(j.error);
-    idEnvio = null;
-    $("quien").textContent = datos.pasajeroNombre + " " + datos.pasajeroApellido;
-    $("form").hidden = $("avance").hidden = true; $("gracias").hidden = false;
-    scrollTo(0, 0); $("gracias").querySelector("h2").focus({preventScroll:true});
-  } catch (err) {
-    console.error(err);
-    $("errorEnvio").textContent = "No pudimos enviar el formulario. Sus datos siguen acá: revise la conexión y toque Enviar de nuevo. Si vuelve a fallar, escríbanos por WhatsApp al 3813601481.";
-  } finally {
-    $("seguir").disabled = $("atras").disabled = false; $("seguir").textContent = "Enviar formulario";
-  }
+// Para activar un destino: poner entre las comillas el archivo o enlace de su formulario.
+const VIAJES = {
+  2027: {"Carlos Paz":"", "Bariloche":"", "Cancún":"", "Camboriú":""},
+  2028: {"Carlos Paz":"", "Bariloche":"", "Cancún":"cancun-2028.html", "Camboriú":""}
 };
-
-// Para hermanos: borra los datos del pasajero y deja los del tutor
-$("otro").onclick = () => {
-  secciones[1].querySelectorAll("input,select").forEach(i => i.value = "");
-  document.querySelectorAll("[name=situacion]").forEach(r => r.checked = false);
-  $("gracias").hidden = true; $("form").hidden = $("avance").hidden = false; mostrar(0);
-};
-mostrar(0, false);
+document.getElementById("viajes").innerHTML = Object.entries(VIAJES).map(([anio, d]) =>
+  `<h2>Viajes ${anio}</h2><div class="grilla">` + Object.entries(d).map(([n, u]) => u
+    ? `<a class="viaje" href="${u}"><b>${n}</b><span>Completar formulario</span></a>`
+    : `<div class="viaje"><b>${n}</b><span>Próximamente</span></div>`).join("") + "</div>").join("");
 </script>
 </body>
 </html>

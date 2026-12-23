@@ -132,32 +132,84 @@ button:disabled{opacity:.6;cursor:wait}
 // Pegar entre las comillas la URL del script de la planilla (termina en /exec).
 const URL_PLANILLA = "https://script.google.com/macros/s/AKfycbzqyZlqd_Ydv94Jos-a86OLECx-UzgMZgzKhZDT_wxybvti7bF0sbzm5k-oONrmf2s3wQ/exec";
 
-// Un renglón por viaje. Los que tienen null se muestran como "Próximamente".
-// Para activar uno: poner su programa, su contrato y su texto de precio y pagos.
-const PAGO_CANCUN_2028 = `
-  <p class="precio">Cancún 2028: USD 3.300</p>
-  <p class="ayuda">USD 2.600 + USD 700 de impuestos</p>
-  <ul><li><b>Seña:</b> USD 50</li><li><b>Pago mínimo mensual:</b> USD 50</li></ul>
-  <p>Los viajes al exterior se deben abonar únicamente en dólares.</p>
-  <h3>Estructura de pago y beneficios</h3>
-  <ul><li>Para mantener activa la cuenta del pasajero, debe realizar pagos mensuales y consecutivos. Al menos debe abonar el pago mínimo mensual requerido.</li><li>Descuento del 5% abonando en efectivo en nuestra oficina el 100% del viaje (este beneficio no se aplica en pagos parciales).</li><li>El viaje debe estar cancelado 30 días antes de la fecha de partida.</li></ul>
-  <h3>Medios de pago</h3>
-  <ul><li>En nuestra oficina, con dólar billete</li><li>Depósito bancario en dólares: <a href="https://forms.gle/oLzFQ2NYFPdTaZCy5" target="_blank" rel="noopener">más info</a></li><li>Transferencia bancaria en dólares: <a href="https://forms.gle/oLzFQ2NYFPdTaZCy5" target="_blank" rel="noopener">más info</a></li><li>BTC / USDT / USDC: <a href="https://wa.me/5493813601481" target="_blank" rel="noopener">más info</a></li></ul>`;
+// Un bloque por viaje. Para cambiar un precio, una seña o un enlace, se edita acá.
+// Si en vez del bloque se pone null, el viaje se muestra como "Próximamente".
 const VIAJES = {
-  "Carlos Paz 2027": null,
-  "Bariloche 2027": null,
-  "Cancún 2027": null,
-  "Camboriú 2027": null,
-  "Carlos Paz 2028": null,
-  "Bariloche 2028": null,
+  "Carlos Paz 6/4 2027": {
+    programa: "https://drive.google.com/file/d/1jUpw8nfvDbl1rSWpS0JvuRlskF60YIjG/view",
+    contrato: "https://drive.google.com/file/d/1X7ysKedtV1VMxcjrWdOUakl1HlaRU2gx/view",
+    pago: pagoPesos("Carlos Paz 6/4 2027", {precio: "$ 988.000", sena: "$ 70.000", minimo: "$ 70.000", seguro: "$ 49.400"})
+  },
+  "Carlos Paz 9/7 2027": {
+    programa: "https://drive.google.com/file/d/1YtlCTgUcutwWRCVhti7OHyei7jvilMib/view",
+    contrato: "https://drive.google.com/file/d/15vcTWOX4i_ZLEAFuShl2tMXjHWU_dGja/view",
+    pago: pagoPesos("Carlos Paz 9/7 2027", {precio: "$ 2.199.000", sena: "$ 60.000", minimo: "$ 60.000", seguro: "$ 110.000"})
+  },
+  "Bariloche 2027": {
+    programa: "https://drive.google.com/file/d/1VLW8kXQ_iS6GnDX0-gyhN0CdHgz_Ebjk/view",
+    contrato: "https://drive.google.com/file/d/1DAhkJ7sdVdNIcbz_u1zzMphrwL4zNo0A/view",
+    pago: pagoPesos("Bariloche 2027", {precio: "$ 2.530.000", sena: "$ 75.000", minimo: "$ 75.000", seguro: "$ 126.500"})
+  },
+  "Cancún 2027": {
+    programa: "https://drive.google.com/file/d/1vO0gTLayKrdkIJs6tKFVJeH6rWf6iSDk/view",
+    contrato: "https://drive.google.com/file/d/1li1RFsFWn5gs1jyYdecajMAG1rBXFFLz/view",
+    pago: pagoDolares("Cancún 2027", {precio: "USD 3.300", detalle: "USD 2.600 + USD 700 de impuestos", sena: "USD 100", minimo: "USD 100", cripto: "BTC / USDT / USDC"})
+  },
+  "Camboriú 2027": {
+    programa: "https://drive.google.com/file/d/1gDvT6bNz15fAEOPuxkGuOSslhw4I-8jh/view",
+    contrato: "https://drive.google.com/file/d/1Y0nFJcCZ0QG-MfGR0nTLXSta5UXz0FCg/view",
+    pago: pagoDolares("Camboriú 2027", {precio: "USD 1.700", detalle: "", sena: "USD 70", minimo: "USD 70", cripto: "5% off pagando con Bitcoin o USDT"})
+  },
+  "Carlos Paz 9/7 2028": {
+    programa: "https://drive.google.com/file/d/1iN4yGP_xf9p1I9XI7nWUN0wN2ETJElkW/view",
+    contrato: "https://drive.google.com/file/d/15vcTWOX4i_ZLEAFuShl2tMXjHWU_dGja/view",
+    pago: pagoPesos("Carlos Paz 9/7 2028", {precio: "$ 2.199.000", sena: "$ 60.000", minimo: "$ 60.000", seguro: "$ 49.400"})
+  },
+  "Bariloche 6 noches 2028": {
+    programa: "https://drive.google.com/file/d/11hp7p4vZ70PQkF5CBhZnpftY7X_lfikF/view",
+    contrato: "https://drive.google.com/file/d/1iH2ZrA7D6eIhgEZdGStuFkbplBuHrplQ/view",
+    pago: pagoPesos("Bariloche 6 noches 2028", {precio: "$ 2.750.000", sena: "$ 60.000", minimo: "$ 60.000", seguro: "$ 137.500"})
+  },
+  "Bariloche 7 noches 2028": {
+    programa: "https://drive.google.com/file/d/1m426RUIQ5TzdxaBuCXaNv56wwa-_brPv/view",
+    contrato: "https://drive.google.com/file/d/1iH2ZrA7D6eIhgEZdGStuFkbplBuHrplQ/view",
+    pago: pagoPesos("Bariloche 7 noches 2028", {precio: "$ 3.080.000", sena: "$ 60.000", minimo: "$ 60.000", seguro: "$ 154.000"})
+  },
   "Cancún 2028": {
     programa: "https://drive.google.com/file/d/1vO0gTLayKrdkIJs6tKFVJeH6rWf6iSDk/view",
     contrato: "https://drive.google.com/file/d/1li1RFsFWn5gs1jyYdecajMAG1rBXFFLz/view",
-    pago: PAGO_CANCUN_2028
+    pago: pagoDolares("Cancún 2028", {precio: "USD 3.300", detalle: "USD 2.600 + USD 700 de impuestos", sena: "USD 50", minimo: "USD 50", cripto: "BTC / USDT / USDC"})
   },
-  "Camboriú 2028": null
+  "Camboriú 2028": {
+    programa: "https://drive.google.com/file/d/1My4oNGVnzvXe6WuWB9VJS8PJKrUVeSeF/view",
+    contrato: "https://drive.google.com/file/d/1C5XfRfyKK_pZurNFPopxGZyUPMW1B5DX/view",
+    pago: pagoDolares("Camboriú 2028", {precio: "USD 1.700", detalle: "", sena: "USD 50", minimo: "USD 50", cripto: "5% off pagando con Bitcoin o USDT"})
+  }
 };
 // ==========================================
+
+// Textos de precio y pagos: uno para los viajes en pesos y otro para los que se pagan en dólares.
+function estructura(descuento) {
+  return `<h3>Estructura de pago y beneficios</h3>
+  <ul><li>Para mantener activa la cuenta del pasajero, debe realizar pagos mensuales y consecutivos. Al menos debe abonar el pago mínimo mensual requerido.</li><li>Descuento del ${descuento} abonando en efectivo en nuestra oficina el 100% del viaje (este beneficio no se aplica en pagos parciales).</li><li>El viaje debe estar cancelado 30 días antes de la fecha de partida.</li></ul>`;
+}
+function enlace(url, texto) { return `<a href="${url}" target="_blank" rel="noopener">${texto}</a>`; }
+function pagoPesos(viaje, d) {
+  return `<p class="precio">${viaje}: ${d.precio}</p>
+  <ul><li><b>Seña:</b> ${d.sena}</li><li><b>Pago mínimo mensual:</b> ${d.minimo}</li><li><b>Seguro de caución:</b> ${d.seguro}</li></ul>
+  ${estructura("10%")}
+  <h3>Medios de pago</h3>
+  <ul><li>${enlace("https://pagos.lecfer.com/", "Pagos.Lecfer.com")} (tarjeta de crédito, débito o en efectivo en Pago Fácil o Rapipago)</li><li>En nuestra oficina</li><li>BTC / USDT (hasta un 10% off): ${enlace("https://pagocrypto-phi.vercel.app/", "más info")}</li></ul>`;
+}
+function pagoDolares(viaje, d) {
+  const banco = enlace("https://forms.gle/oLzFQ2NYFPdTaZCy5", "más info");
+  return `<p class="precio">${viaje}: ${d.precio}</p>${d.detalle ? `<p class="ayuda">${d.detalle}</p>` : ""}
+  <ul><li><b>Seña:</b> ${d.sena}</li><li><b>Pago mínimo mensual:</b> ${d.minimo}</li></ul>
+  <p>Los viajes al exterior se deben abonar únicamente en dólares.</p>
+  ${estructura("5%")}
+  <h3>Medios de pago</h3>
+  <ul><li>En nuestra oficina, con dólar billete</li><li>Depósito bancario en dólares: ${banco}</li><li>Transferencia bancaria en dólares: ${banco}</li><li>${d.cripto}: ${enlace("https://wa.me/5493813601481", "más info")}</li></ul>`;
+}
 
 const PROVINCIAS = ["Buenos Aires","Ciudad Autónoma de Buenos Aires","Catamarca","Chaco","Chubut","Córdoba","Corrientes","Entre Ríos","Formosa","Jujuy","La Pampa","La Rioja","Mendoza","Misiones","Neuquén","Río Negro","Salta","San Juan","San Luis","Santa Cruz","Santa Fe","Santiago del Estero","Tierra del Fuego","Tucumán"];
 const MESES = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
@@ -295,7 +347,7 @@ $("otro").onclick = () => {
 };
 
 // Enlace directo a un viaje: agregar al final ?viaje=cancun-2028
-const corto = v => v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ /g, "-");
+const corto = v => v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const pedido = new URLSearchParams(location.search).get("viaje");
 const directo = Object.keys(VIAJES).find(v => VIAJES[v] && corto(v) === pedido);
 if (directo) { document.querySelector(`[name=viaje][value="${directo}"]`).checked = true; elegirViaje(directo); }
